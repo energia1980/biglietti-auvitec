@@ -56,6 +56,9 @@ h1{margin:0;font-size:31px;line-height:1.15;color:var(--navy);font-weight:800;le
 .salva{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:17px;border:0;border-radius:16px;background:var(--terra);color:#fff;font:inherit;font-size:19px;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 8px 20px rgba(200,69,45,.28);}
 .salva svg{width:24px;height:24px;fill:#fff;}
 .salva:active{transform:translateY(1px);}
+.aiuto{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:#F2F6FA;border:1px solid var(--linea);color:var(--ink);font-size:16.5px;line-height:1.4;text-align:center;}
+.aiuto.app{background:var(--ambra-velo);border-color:#E9CE95;color:var(--ambra);font-weight:600;}
+.aiuto[hidden]{display:none;}
 .voci{list-style:none;margin:22px 0 0;padding:0;}
 .voci li{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--linea);}
 .voci li:first-child{border-top:0;}
@@ -118,7 +121,8 @@ a.val{color:var(--blu);}
       <p class="ruolo">CEO</p>
       <p class="azienda">AUVITEC SRL</p>
       <nav class="azioni" aria-label="Contatta"><a class="az tel" href="tel:+393409331201"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Chiama</a><a class="az wa" href="https://wa.me/393409331201"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.2-.7-2.7-1.1-4.4-3.9-4.5-4.1-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>WhatsApp</a><a class="az mail" href="mailto:marco.cassiano@auvitec.it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>Email</a><a class="az web" href="https://www.auvitec.it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.4 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zM8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.4-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4z"/></svg>Sito</a></nav>
-      <a class="salva" href="marco-cassiano.vcf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2zm9 4c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/></svg>Salva nella rubrica</a>
+      <a class="salva" id="salva" href="marco-cassiano.vcf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2zm9 4c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/></svg>Salva nella rubrica</a>
+      <p class="aiuto" id="aiuto" role="note" hidden></p>
       <ul class="voci"><li><span class="chip c-terra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></span><span class="voce"><span class="etic">Ufficio</span><a class="val" href="https://www.google.com/maps/search/?api=1&query=Via+Cassia%2C+1081+00189+Roma">Via Cassia, 1081, 00189 Roma (RM)</a></span></li><li><span class="chip c-verde"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span><span class="voce"><span class="etic">Telefono ufficio</span><a class="val" href="tel:+390681153572">+39 06 8115 3572</a></span></li><li><span class="chip c-verde"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H8C6.3 1 5 2.3 5 4v16c0 1.7 1.3 3 3 3h8c1.7 0 3-1.3 3-3V4c0-1.7-1.3-3-3-3zm-4 21c-.8 0-1.5-.7-1.5-1.5S11.2 19 12 19s1.5.7 1.5 1.5S12.8 22 12 22zm5-4H7V4h10z"/></svg></span><span class="voce"><span class="etic">Cellulare</span><a class="val" href="tel:+393409331201">+39 340 933 1201</a></span></li><li><span class="chip c-blu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg></span><span class="voce"><span class="etic">Email</span><a class="val" href="mailto:marco.cassiano@auvitec.it">marco.cassiano@auvitec.it</a></span></li><li><span class="chip c-viola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.4 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zM8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.4-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4z"/></svg></span><span class="voce"><span class="etic">Sito</span><a class="val" href="https://www.auvitec.it">www.auvitec.it</a></span></li><li><span class="chip c-navy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM8.3 18.3H5.7V9.8h2.6zM7 8.6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11.3 9.7h-2.6v-4.1c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2v4.2H10.1V9.8h2.5V11c.4-.7 1.2-1.4 2.5-1.4 2.7 0 3.2 1.8 3.2 4.1z"/></svg></span><span class="voce"><span class="etic">LinkedIn</span><a class="val" href="https://www.linkedin.com/in/marco-cassiano-37796844/">Profilo di Marco Cassiano</a></span></li></ul>
       <ul class="qual" aria-label="Qualifiche"><li>Per. Ind. Elettrotecnica e Automazione</li><li>Professionista Antincendio</li><li>Docente ANIE Sicurezza</li><li>Membro UNI/CT 034/GL 04</li></ul>
       <section class="fatt" aria-label="Dati di fatturazione">
@@ -158,6 +162,24 @@ a.val{color:var(--blu);}
     if(navigator.share){navigator.share({title:titolo,url:url}).catch(function(){});}
     else{copia(url,null);}
   });
+  // «Salva nella rubrica» è un collegamento semplice al file del contatto, SENZA «download»:
+  // dall'iOS 13 l'iPhone esegue «download» alla lettera e mette il contatto nei Download
+  // invece di aprire la scheda «Crea nuovo contatto» (caso del 17/12/2026, R-1735).
+  // Sotto il pulsante una riga dice che cosa toccare, secondo il telefono di chi apre la card.
+  var ua=navigator.userAgent||'', aiuto=document.getElementById('aiuto');
+  var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  var android=/Android/.test(ua);
+  var inapp=/FBAN|FBAV|FB_IAB|Instagram|LinkedInApp|Line\/|Snapchat|TikTok|musical_ly|BytedanceWebview|Twitter/i.test(ua);
+  if(inapp&&(ios||android)){
+    aiuto.textContent='Sei nel browser interno di un\u2019app: apri questa pagina in '+(ios?'Safari':'Chrome')+' (menu \u22EF \u203A Apri nel browser) e tocca di nuovo \u00ABSalva nella rubrica\u00BB.';
+    aiuto.classList.add('app');aiuto.hidden=false;
+  }else if(ios){
+    aiuto.textContent='Si apre la scheda del contatto: scorri fino in fondo e tocca \u00ABCrea nuovo contatto\u00BB.';
+    aiuto.hidden=false;
+  }else if(android){
+    aiuto.textContent='Il contatto arriva come file: tocca \u00ABApri\u00BB nell\u2019avviso del download e scegli Contatti.';
+    aiuto.hidden=false;
+  }
   var velo=document.getElementById('velo');
   document.getElementById('mostraqr').addEventListener('click',function(){velo.classList.add('aperto');});
   velo.addEventListener('click',function(ev){if(ev.target===velo||ev.target.id==='chiudi')velo.classList.remove('aperto');});

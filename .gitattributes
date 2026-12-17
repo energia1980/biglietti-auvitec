@@ -1,0 +1,2 @@
+# Le vCard escono con i fine riga CRLF voluti dallo standard: git non li tocca
+*.vcf -text
